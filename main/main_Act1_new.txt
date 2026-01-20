@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include "freertos/FreeRTOS.h"
+
+//New 5_UART Activity 1
+
+#include "driver/uart.h"
+#include "esp_log.h"
+
+#define UART_NUM        UART_NUM_2
+#define BAUD_RATE       921600      // Example high baud rate
+#define TXD_PIN         GPIO_NUM_17
+#define RXD_PIN         GPIO_NUM_16
+
+void init_uart(void) {
+    uart_config_t uart_config = {
+        .baud_rate = BAUD_RATE,
+        .data_bits = UART_DATA_8_BITS,
+        .parity    = UART_PARITY_DISABLE,
+        .stop_bits = UART_STOP_BITS_1,
+        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+        .source_clk = UART_SCLK_DEFAULT,
+    };
+    // Install UART driver, and get the queue
+    uart_driver_install(UART_NUM, 1024, 0, 0, NULL, 0);
+    // Configure UART parameters
+    uart_param_config(UART_NUM, &uart_config);
+    // Set UART pins (TX, RX, RTS, CTS)
+    uart_set_pin(UART_NUM, TXD_PIN, RXD_PIN, UART_PIN_NO_CHANGE, UART_PIN_NO_CHANGE);
+}
+
+// ... rest of your application to send/receive data on UART2 ...

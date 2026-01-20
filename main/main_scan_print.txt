@@ -1,0 +1,26 @@
+//#include <stdio.h>  //not needed
+//#include <string.h>
+//#include "esp_system.h" //not needed, but we already use
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "esp_vfs_dev.h"  //needed for esp_vfs_uart... functions
+#include "driver/uart.h" //needed for uart_driver_install()
+
+void app_main(void)
+{
+    // Configure UART for console input/output
+    setvbuf(stdout, NULL, _IONBF, 0); // Disable buffering for stdout so it goes to monitor
+    ESP_ERROR_CHECK(uart_driver_install(CONFIG_ESP_CONSOLE_UART_NUM, 256, 0, 0, NULL, 0));
+    esp_vfs_dev_uart_use_driver(CONFIG_ESP_CONSOLE_UART_NUM);
+    esp_vfs_dev_uart_port_set_rx_line_endings(CONFIG_ESP_CONSOLE_UART_NUM, ESP_LINE_ENDINGS_CR);
+    esp_vfs_dev_uart_port_set_tx_line_endings(CONFIG_ESP_CONSOLE_UART_NUM, ESP_LINE_ENDINGS_CRLF);
+
+    char input_char;
+
+    while (1) {
+        printf("Enter a character: ");
+        scanf(" %c", &input_char); // Note the space before %c to consume leftover newline characters
+ //       scanf("%c", &input_char); //??behaves no differently 
+        printf("You entered: %c\n", input_char);
+    }
+}

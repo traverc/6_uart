@@ -1,0 +1,35 @@
+#include <stdio.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "driver/uart.h" //needed for uart_driver_install()
+#include "esp_vfs_dev.h"  //needed for esp_vfs_uart... functions
+
+void app_main() {
+setvbuf(stdout, NULL, _IONBF, 0); // Disable buffering for stdout so it goes to monitor
+ESP_ERROR_CHECK(uart_driver_install(CONFIG_ESP_CONSOLE_UART_NUM, 256, 0, 0, NULL, 0));
+esp_vfs_dev_uart_use_driver(CONFIG_ESP_CONSOLE_UART_NUM);
+esp_vfs_dev_uart_port_set_rx_line_endings(CONFIG_ESP_CONSOLE_UART_NUM, ESP_LINE_ENDINGS_CR);
+esp_vfs_dev_uart_port_set_tx_line_endings(CONFIG_ESP_CONSOLE_UART_NUM, ESP_LINE_ENDINGS_CRLF);
+
+printf("UART Demo - ESP32-S3 DevKitC\n");
+printf("System starting up...\n");
+
+vTaskDelay(2000/portTICK_PERIOD_MS);
+printf("Ready to communicate at 115200 baud!\n");
+
+int counter = 0;
+float voltage = 3.3;
+char message[] = "Hello from ESP32-S3!";
+char input_char;
+
+printf("Counter: %d\n", counter);
+printf("Voltage: %.2f V\n", voltage);
+printf("Message: %s\n", message);
+fflush(stdin);
+
+while(1){
+printf("Enter a character: ");
+scanf(" %c", &input_char); // The space before %c consumes any leftover newline characters
+printf("You entered: %c\n", input_char);
+}
+}

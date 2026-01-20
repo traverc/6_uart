@@ -1,0 +1,30 @@
+#include <stdio.h>
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+
+void uart_task1(void *pvParameter) {
+    int count = 0;
+    while (1) {
+        printf("Task running... count = %d\n", count++);
+        vTaskDelay(1000/portTICK_PERIOD_MS);
+    }
+}
+
+void uart_task2(void *pvParameter) {
+    int count = 100;
+    while (1) {
+        printf("Task running... count = %d\n", count--);
+        vTaskDelay(1000/portTICK_PERIOD_MS);
+    }
+}
+
+void app_main() {
+printf("UART Demo - ESP32-S3 DevKitC\n");
+printf("System starting up...\n");
+
+vTaskDelay(2000/portTICK_PERIOD_MS);
+printf("Ready to communicate at 115200 baud!\n");
+
+ xTaskCreate(&uart_task1, "uart_task", 2048, NULL, 5, NULL);
+ xTaskCreate(&uart_task2, "uart_task", 2048, NULL, 5, NULL);
+}

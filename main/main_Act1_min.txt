@@ -1,0 +1,13 @@
+#include <stdio.h>
+#include "freertos/FreeRTOS.h"
+
+//5_UART Activity 1
+
+void app_main() {
+printf("UART Demo - ESP32-S3 DevKitC\n");
+printf("System starting up...\n");
+
+vTaskDelay(2000/portTICK_PERIOD_MS);
+printf("Ready to communicate at 115200 baud!\n");
+
+}
