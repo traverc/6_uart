@@ -26,6 +26,7 @@ void app_main() {
 }
 
 void init_uart(void) { //This is the initialization for the UART
+    //Another comment
     uart_config_t uart_config = {
         .baud_rate = BAUD_RATE,
         .data_bits = UART_DATA_8_BITS,
