@@ -14,7 +14,7 @@
 void init_uart(void);  //UART initialization function
 
 void app_main() {
-    // Hello, Dr. Traver
+    // Hello, Dr. Traver, Hi George
     printf("UART Demo \n");
     printf("System starting up...\n");
     init_uart();
